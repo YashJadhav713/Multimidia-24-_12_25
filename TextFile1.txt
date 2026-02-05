@@ -1,0 +1,2 @@
+Scaffold-DbContext 
+"Server=YASH; Database=multimidia; Trusted_Connection=True; TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Table Users -force

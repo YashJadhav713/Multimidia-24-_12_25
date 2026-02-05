@@ -1,0 +1,73 @@
+﻿@model User
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    @using (Html.BeginForm("Index", "User", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+    {
+        <table>
+            <tr>
+                <td>User Name</td>
+                <td>@Html.TextBoxFor(e => e.UserName)</td>
+            </tr>
+            <tr>
+                <td>Profile Photo</td>
+                <td><input type="file" name="Photo" /></td>
+            </tr>
+            <tr>
+                <td>Resume File :</td>
+                <td><input type="file" name="Resume" /></td>
+            </tr>
+            <tr>
+                <td>
+                    <input type="submit" name="Submit" value="Submit" />
+                </td>
+            </tr>
+        </table>
+    }
+    <h4>@ViewBag.msg</h4>
+    <hr/>
+    @{
+        List<User> us = (List<User>)ViewData["users"];
+    }
+    <table border="1">
+        <thead>
+            <tr>
+                <th>User Id</th>
+                <th>User Name</th>
+                <th>User photo</th>
+                <th>User Resume</th>
+            </tr>
+        </thead>
+        <tbody>
+           @foreach (var u in us)
+            {
+                <tr>
+                    <td>@u.UserId</td>
+                    <td>@u.UserName</td>
+                    <td><img height="70" width="120" src="~/photos/@u.ProfilePhoto" /></td>
+                    <td>
+                        @if (u.ProfilePortfolio != null)
+                        {
+                            <a href="/resumes/@u.ProfilePortfolio" target="_blank">View</a>
+                        }
+                        else
+                        {
+                            <span>No Preview</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</body>
+</html>
